@@ -151,7 +151,6 @@ This project demonstrates:
 **Perfect for showcasing on:**
 - GitHub Portfolio
 - CV/Resume Projects Section
-- LinkedIn Projects
 - Technical Interviews
 - Job Applications
 
