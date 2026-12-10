@@ -1150,3 +1150,5 @@ footer {
 .single-disclosure .table-shell{overflow-x:auto}
 .single-method{padding-top:48px}
 @media(max-width:680px){.single-disclosure{padding:13px}.head-inner nav{gap:10px}.head-inner nav a:last-child{display:inline}.head-inner .repo{display:none}.single-method{padding-top:34px}}
+
+@media(max-width:680px){.head-inner nav a[href="#gelisim"]{display:none}.head-inner nav a[href="./turkiye-konut.html"]{display:inline}}
