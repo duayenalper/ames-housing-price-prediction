@@ -33,11 +33,17 @@ const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css'
     return issues;
    },rows);
    assert.deepEqual(issues,[]); assert.deepEqual(errors,[]);
+   assert.equal(await page.locator('a[href*="proje-detaylari.html"]').count(),0);
+   assert.equal(await page.locator('#gelisim').isVisible(),true);
+   assert.equal(await page.locator('#teknik').evaluate(el=>el.open),false);
+   await page.locator('#teknik > summary').click();
+   assert.equal(await page.locator('#proje-2').isVisible(),true);
    const detailExists=fs.existsSync(path.join(docs,'proje-detaylari.html'));
    if(process.env.AMES_REQUIRE_FINAL_PORTFOLIO==='1') assert.equal(detailExists,true);
    if(detailExists){
     await page.goto('http://ames.test/proje-detaylari.html');
-    assert.equal(await page.locator('body').isVisible(),true);
+    await page.waitForURL('**/index.html#gelisim');
+    assert.equal(await page.locator('#gelisim').isVisible(),true);
     assert.deepEqual(errors,[]);
    }
    console.log(`${viewport.width}x${viewport.height}: 292 records match`);
