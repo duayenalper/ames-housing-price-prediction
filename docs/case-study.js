@@ -19,13 +19,13 @@
       .estimates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:1.1rem 0}
       .estimates span,.estimates small{display:block;color:#4b525a;font-size:.9rem}
       .estimates strong{display:block;margin:.25rem 0;font-variant-numeric:tabular-nums;font-size:clamp(1.2rem,2.7vw,1.85rem);letter-spacing:-.045em;line-height:1.15}
-      .estimates div:last-child strong{color:var(--accent)}
+      .estimates div.is-closest{border-left:3px solid var(--accent);padding-left:.65rem}.estimates div.is-closest strong{color:var(--accent)}.winner{font-weight:600;color:#214bad}
       .source{display:inline-block;font:inherit;color:#394963;text-decoration:underline;text-underline-offset:.2em;font-size:.875rem;margin-top:.35rem}
       details{border-top:1px solid #c4cad1;padding-top:.8rem;margin-top:.7rem}
       summary{cursor:pointer;font-size:.9rem;font-weight:600;color:#25364d}
       code{display:block;background:#fff;border:1px solid #d3d7dd;border-radius:.45rem;padding:.7rem;margin:.65rem 0;font-size:.85rem;overflow-wrap:anywhere}
       [hidden]{display:none!important}
-      @media(max-width:680px){.intro{grid-template-columns:1fr;gap:1rem}.estimates{grid-template-columns:1fr;gap:0;margin:.2rem 0 .45rem}.estimates div{display:grid;grid-template-columns:2.3em 1fr;align-items:baseline;gap:.15rem .55rem;padding:.7rem 0;border-bottom:1px solid #d5dae1}.estimates strong{font-size:1.4rem;margin:0}.estimates small{grid-column:2}.sale{margin-top:.15rem;padding-top:1rem}}
+      @media(max-width:680px){.intro{grid-template-columns:1fr;gap:1rem}.estimates{grid-template-columns:1fr;gap:0;margin:.2rem 0 .45rem}.estimates div{display:grid;grid-template-columns:minmax(100px,1fr) 1fr;align-items:baseline;gap:.15rem .55rem;padding:.7rem 0;border-bottom:1px solid #d5dae1}.estimates strong{font-size:1.4rem;margin:0}.estimates small{grid-column:2}.sale{margin-top:.15rem;padding-top:1rem}}
     </style>
     <section aria-labelledby="case-title">
       <div class="intro">
@@ -38,11 +38,11 @@
         <code></code>
       </details>
       <div class="result" aria-live="polite" aria-atomic="true" hidden>
-        <div class="sale"><span>Gerçekleşen satış</span><strong></strong></div>
+        <div class="sale"><span>Gerçek satış fiyatı (USD)</span><strong></strong></div><p class="record"></p><p class="winner"></p>
         <div class="estimates">
-          <div><span>V1</span><strong></strong><small></small></div>
-          <div><span>V2</span><strong></strong><small></small></div>
-          <div><span>V3</span><strong></strong><small></small></div>
+          <div><span>V1 · LightGBM</span><strong></strong><small></small></div>
+          <div><span>V2 · CatBoost</span><strong></strong><small></small></div>
+          <div><span>V3 · TabPFNv2</span><strong></strong><small></small></div>
         </div>
       </div>
       <a class="source" href="https://github.com/duayenalper/ames-housing-price-prediction/blob/v3/ames-v3/results/three-version-holdout.csv">292 evin tahminlerini incele</a>
@@ -69,18 +69,24 @@
           const ties = rows.length - closest.reduce((a, b) => a + b, 0);
           view.querySelector(".closest").textContent = `Gerçek fiyata ${closest[0]} evde V1, ${closest[1]} evde V2, ${closest[2]} evde V3 en çok yaklaştı.` +
             (ties ? ` ${ties} evde birincilik paylaşıldı.` : "") + " Bir kayıt seçip üç tahmini karşılaştırabilirsin.";
-          select.value = "899";
+          select.selectedIndex = 0;
           const render = () => {
             const row = rows[select.selectedIndex];
             const actual = row[3];
+            const distances = row.slice(4).map(v => Math.abs(Math.round(v * 100) - Math.round(actual * 100)));
+            const minimum = Math.min(...distances);
+            const winners = distances.map((d,i) => d === minimum ? "V" + (i+1) : null).filter(Boolean);
+            view.querySelector(".record").textContent = `Kayıt #${row[0]} · Mahalle kodu: ${row[1]} · Satış yılı: ${row[2]}`;
+            view.querySelector(".winner").textContent = `Bu evde en yakın tahmin: ${winners.join(", ")} (mutlak fark ${price(minimum/100)}).`;
             view.querySelector("code").textContent = "python ames-v3/predict.py --version v2 --holdout-id " + row[0];
             view.querySelector(".sale strong").textContent = price(actual);
             view.querySelectorAll(".estimates > div").forEach((el,i) => {
               const estimate = row[4+i];
               const delta = Math.round(estimate * 100) - Math.round(actual * 100);
+              el.classList.toggle("is-closest", distances[i] === minimum);
               el.querySelector("strong").textContent = price(estimate);
               el.querySelector("small").textContent = delta === 0 ? "Satış fiyatıyla aynı" :
-                price(Math.abs(delta) / 100) + (delta > 0 ? " üzerinde" : " altında");
+                price(Math.abs(delta) / 100) + (delta > 0 ? " fazla" : " eksik") + ` · %${(Math.abs(delta)/(actual*100)*100).toLocaleString("tr-TR",{maximumFractionDigits:1})} hata`;
             });
           };
           select.addEventListener("change", render);
