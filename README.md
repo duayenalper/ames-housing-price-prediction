@@ -13,8 +13,6 @@
 
 **A comprehensive ML pipeline comparing XGBoost, LightGBM, and KAN (Kolmogorov-Arnold Network) for house price prediction**
 
-[![GitHub stars](https://img.shields.io/github/stars/duayenalper/ames-housing-price-prediction.svg?style=social&label=Star)](https://github.com/duayenalper/ames-housing-price-prediction)
-[![GitHub forks](https://img.shields.io/github/forks/duayenalper/ames-housing-price-prediction.svg?style=social&label=Fork)](https://github.com/duayenalper/ames-housing-price-prediction/fork)
 
 ---
 
@@ -489,7 +487,6 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 **Abdullah Alper Baş**
 
 - 🌐 **GitHub**: [@duayenalper](https://github.com/duayenalper)
-- 💼 **LinkedIn**: [Connect with me](https://linkedin.com/in/yourprofile)
 - 📧 **Email**: [Your Email]
 
 ---
@@ -536,12 +533,9 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 <div align="center">
 
-### ⭐ **If you find this project helpful, please consider giving it a star!** ⭐
 
 **Made with ❤️ by Abdullah Alper Baş**
 
-[![GitHub stars](https://img.shields.io/github/stars/duayenalper/ames-housing-price-prediction.svg?style=social&label=Star)](https://github.com/duayenalper/ames-housing-price-prediction)
-[![GitHub forks](https://img.shields.io/github/forks/duayenalper/ames-housing-price-prediction.svg?style=social&label=Fork)](https://github.com/duayenalper/ames-housing-price-prediction/fork)
 
 ---
 
