@@ -35,3 +35,6 @@ jobs:
         run: python -m unittest discover -s ames-v3 -v
       - name: Verify published portfolio is current
         run: python ames-v3/render_portfolio.py --check
+
+      - name: Deterministic housing decision checks
+        run: node ames-v3/test_decision_model.cjs
